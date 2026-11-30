@@ -185,7 +185,7 @@
   .svinfo p{text-align:left;margin:8px 0 0}
   /* ---------- survey pages ---------- */
   .sv .receipt{max-width:1000px;padding:24px 32px}
-  .svhead{text-align:center;margin:0 0 clamp(22px,3.4vh,34px)}
+  .svhead{width:100%;max-width:1000px;text-align:center;margin:0 0 14px}
   .svtitle{font-size:22px;font-weight:700}
   .svpage{font-size:13px;color:#b1aa9e;text-align:center;flex:1}
   .svexit{flex:0 0 auto;min-width:200px;text-align:left;background:none;border:0;padding:12px 0;font-size:13px;color:#b1aa9e;text-decoration:underline;text-underline-offset:3px}
@@ -195,16 +195,17 @@
   .svdlg .mbtns{justify-content:center}
   #idleModal h3{margin-bottom:24px}
   .svdlg .mbtn{font-size:18px;padding:14px 22px;min-width:150px}
-  .q{margin:0 0 clamp(26px,4vh,40px)}
+  .q{margin:0 0 clamp(40px,5.4vh,54px)}
+  .q.qlast{margin-bottom:clamp(22px,3vh,30px)}
   .qintro,.qtext{font-size:19px;line-height:1.4;margin:0}
   .qtext{margin:4px 0 14px}
   .qtext .note{display:block;font-size:16px;color:var(--muted);margin-top:2px}
-  .scale{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px}
+  .scale{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
   .sbtn{height:54px;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;padding:0}
   .sbtn.on,.opt.on{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
-  .anchors{display:flex;justify-content:space-between;gap:24px;margin-top:6px;font-size:15px;color:var(--muted);line-height:1.3}
-  .anchors span{max-width:45%}
-  .anchors span:last-child{text-align:right}
+  .anchors{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:8px;margin-top:6px;font-size:15px;color:var(--muted);line-height:1.3}
+  .anchors span:first-child{text-align:left;justify-self:start}
+  .anchors span:last-child{text-align:right;justify-self:end}
   .opts{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);gap:8px 12px}
   .opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:17px;text-align:left}
   .opt .mark{flex:0 0 auto;width:20px;height:20px;border:2px solid #bfb8ac;border-radius:50%;background:#fff}
@@ -213,9 +214,9 @@
   .svin{display:block;width:100%;margin-top:10px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:18px;color:var(--ink)}
   .svin:focus{outline:none;border-color:var(--ink)}
   .svin[hidden]{display:none}
-  textarea.svin{resize:none;line-height:1.4;margin-top:0}
+  textarea.svin{resize:none;line-height:1.4;margin-top:0;min-height:74px;overflow-y:auto}
   .svnav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:4px}
-  .svnav .go{width:auto;min-width:200px;padding:18px 40px;font-size:22px}
+  .svnav .go{width:auto;min-width:200px;padding:14px 40px;font-size:22px}
   .svmsg{margin:8px 0 0;text-align:right;font-size:15px;color:#8a1f1f}
   .svmsg:empty{display:none}
   @media (min-width:700px){
@@ -226,9 +227,10 @@
   @media (min-width:1000px) and (orientation:landscape){
     .sv{padding-top:18px;padding-bottom:18px}
     .sv .receipt{max-width:1100px;padding:26px 44px 22px}
-    .svhead{margin-bottom:26px}
+    .svhead{max-width:1100px;margin-bottom:12px}
     .svtitle{font-size:21px}
-    .q{margin-bottom:30px}
+    .q{margin-bottom:44px}
+    .q.qlast{margin-bottom:24px}
     .qtext{margin:4px 0 12px}
     .sbtn{height:50px}
     .anchors{margin-top:5px}
@@ -237,7 +239,7 @@
     .opt{min-height:46px;padding:5px 14px;font-size:17px}
     .svin{padding:10px 14px;margin-top:10px}
     textarea.svin{margin-top:0}
-    .svnav .go{padding:14px 40px}
+    .svnav .go{padding:11px 40px}
   }
   @media (max-width:560px){ .opts{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none} .sbtn{font-size:17px;height:46px} .scale{gap:4px} .svexit{min-width:0} .svnav .go{min-width:0;padding:16px 24px} }
 </style>
@@ -330,11 +332,11 @@
 
 <!-- ============ SURVEY PAGE 1: payment experience ============ -->
 <section id="s1" class="view sv">
+  <div class="svhead"><div class="svtitle">Dollhouse Vintage - Customer Survey</div></div>
   <div class="receipt">
-    <div class="svhead"><div class="svtitle">Dollhouse Vintage - Customer Survey</div></div>
     <div class="q">
       <p class="qintro">Sometimes, spending our hard-earned money can feel painful, even when we are buying something we want.</p>
-      <p class="qtext" style="margin-top:12px"><strong>When you paid for your purchase, how much pain did you feel?</strong></p>
+      <p class="qtext" style="margin-top:20px"><strong>When you paid for your purchase, how much pain did you feel?</strong></p>
       <div class="scale" data-field="pain" data-n="10"></div>
       <div class="anchors"><span>No pain</span><span>A great deal of pain</span></div>
     </div>
@@ -343,7 +345,7 @@
       <div class="scale" data-field="novelty" data-n="9"></div>
       <div class="anchors"><span>Not at all novel</span><span>Extremely novel</span></div>
     </div>
-    <div class="q">
+    <div class="q qlast">
       <p class="qtext">What payment method did you use?</p>
       <div class="opts" id="payOpts"></div>
       <input class="svin" id="payOther" type="text" maxlength="200" autocomplete="off" placeholder="Please specify" aria-label="Other payment method" hidden>
@@ -355,8 +357,8 @@
 
 <!-- ============ SURVEY PAGE 2: Dollhouse Vintage questions ============ -->
 <section id="s2" class="view sv">
+  <div class="svhead"><div class="svtitle">Dollhouse Vintage - Customer Survey</div></div>
   <div class="receipt">
-    <div class="svhead"><div class="svtitle">Dollhouse Vintage - Customer Survey</div></div>
     <div class="q">
       <p class="qtext">When shopping for vintage clothing, which of the following best describes your preference?</p>
       <div class="scale" data-field="shopping_preference" data-n="5"></div>
@@ -367,9 +369,9 @@
       <div class="opts multi" id="offOpts"></div>
       <input class="svin" id="offOther" type="text" maxlength="200" autocomplete="off" placeholder="Please specify" aria-label="Other store offering" hidden>
     </div>
-    <div class="q">
+    <div class="q qlast">
       <p class="qtext">In your own words, what would make you want to return to a vintage clothing or accessories store?<span class="note">(feel free to write as little or as much as you wish)</span></p>
-      <textarea class="svin" id="feedback" rows="3" maxlength="2000" aria-label="Written feedback (optional)"></textarea>
+      <textarea class="svin" id="feedback" rows="2" maxlength="2000" aria-label="Written feedback (optional)"></textarea>
     </div>
     <div class="svnav"><button class="svexit" data-exit>Exit survey</button><span class="svpage">Page 2 of 2</span><button class="go" id="s2Submit" disabled>Submit</button></div>
     <p class="svmsg" id="s2Msg"></p>
@@ -447,7 +449,7 @@
 "use strict";
 /* VERSION "A": signature + doodle areas both active at once.
    VERSION "B": sign first, tap Next, then the doodle area activates. */
-var VERSION = "A", APP_VERSION = "4.1.2-" + VERSION;   /* 4.1.0 = in-app survey build; saved with every record as the build identifier */
+var VERSION = "A", APP_VERSION = "4.1.4-" + VERSION;   /* 4.1.0 = in-app survey build; saved with every record as the build identifier */
 var CFG = window.DV_CONFIG || {};
 var INSTR = VERSION==="A" ? {
   sign:        "To complete your checkout, please sign your name in the box below.",
@@ -858,6 +860,14 @@ function svTextChanged(){ clearTimeout(svTextT); svTextT = setTimeout(function()
 Array.prototype.forEach.call(document.querySelectorAll(".scale"), function(box){
   var n = +box.dataset.n, f = box.dataset.field;
   box.style.setProperty("--n", n);
+  /* endpoint labels share the scale's columns: left label from the first button, right label up to the last one */
+  var anc = box.nextElementSibling;
+  if(anc && anc.classList.contains("anchors")){
+    var half = Math.ceil(n/2);
+    anc.style.setProperty("--n", n);
+    anc.children[0].style.gridColumn = "1 / " + (half+1);
+    anc.children[1].style.gridColumn = (half+1) + " / " + (n+1);
+  }
   for(var i=1;i<=n;i++){
     var b = document.createElement("button"); b.className = "sbtn"; b.textContent = i; b.dataset.v = i;
     b.setAttribute("aria-label", f + " " + i);
